@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bourses d'études à l'étranger</title>
+<meta name="claude:search" content="Site d'information en français pour élèves et étudiants qui veulent obtenir une bourse d'études en Europe, aux États-Unis ou au Canada, y compris les bourses de l’État ivoirien. On y trouve les étapes de la candidature, un catalogue filtrable de bourses avec favoris et tri par date limite, un calculateur de budget, des conseils pour la lettre de motivation, des boutons de partage, un calendrier des dépôts, les démarches de visa par pays, une liste de documents à cocher et une FAQ. Style affiche illustrée bleu cobalt avec un globe et des trajets d'avion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#4a5275,#b4bbdc);
+--blue:#1f3fd1;--deep:light-dark(#1f3fd1,#16226b);--sky:light-dark(#e6eeff,#141d4a);--line:light-dark(#d5ddf5,#2a3570);
+--card:light-dark(#ffffff,#121a44);--acc:#ff5a3c;--accink:light-dark(#c8381d,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:21px;font-weight:600;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:Outfit;font-size:20px;white-space:nowrap;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#dce3ff;font-size:19px}
+.hero svg{width:100%;height:auto;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 26px}
+.stats div{font-size:15px;color:#cdd6ff}.stats strong{display:block;font:800 34px/1 Outfit;color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:0;font:700 17px "Source Sans 3",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);margin-left:8px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:560px;margin:0 auto}}
+/* étapes */
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--sky);border-radius:16px;padding:20px 18px;position:relative}
+.steps .when{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.steps li:last-child .when{background:var(--acc)}
+.steps p{font-size:16px;margin:0;color:var(--mute)}
+/* catalogue */
+.cat{background:var(--sky)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+@media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+input[type=search],select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+#count{color:var(--mute);font-size:15px;margin:0 0 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.s{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 var(--line)}
+.s .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:700}
+.s .flag{color:var(--accink)}
+.s h3{margin:0}
+.s p{font-size:16px;margin:0}
+.s dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:4px 0;font-size:15px}
+.s dt{font-weight:700}.s dd{margin:0;color:var(--mute)}
+.s a{margin-top:auto;font-weight:700;color:var(--blue);text-decoration-thickness:2px;padding-top:6px}
+:root[data-theme=dark] .s a{color:#9db0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s a{color:#9db0ff}}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.badge.o{background:var(--sky);color:var(--ink)}
+.s .row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.star{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.star[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.tip{background:var(--sky);border-radius:16px;padding:22px}
+.tip ol,.tip ul{margin:0;padding-left:20px}.tip li{margin-bottom:8px;font-size:16px}
+.tip .no{color:var(--accink);font-weight:700}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:var(--card);color:var(--ink);font:600 16px "Source Sans 3";cursor:pointer;margin-top:12px}
+.bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+@media(max-width:800px){.bud{grid-template-columns:minmax(0,1fr)}}
+.bform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:480px){.bform{grid-template-columns:minmax(0,1fr)}}
+input[type=number]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.bres{background:var(--sky);border-radius:20px;padding:24px}
+.big{font:800 clamp(34px,5vw,48px)/1 Outfit;margin:2px 0 14px}.big.acc{color:var(--accink);margin-bottom:6px}
+.brow{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bt{height:16px;background:var(--card);border-radius:9px;overflow:hidden}.bt div{height:100%;background:var(--blue);width:0}.bt div.ok{background:var(--acc)}
+.brow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.share{background:var(--sky)}.sh{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.sh .btn{margin:0}
+#lk{margin-top:12px;overflow-wrap:anywhere}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+/* calendrier */
+.cal{margin-top:22px;overflow-x:auto}
+.grid{min-width:640px}
+.mrow,.crow{display:grid;grid-template-columns:200px repeat(12,minmax(0,1fr));align-items:center}
+.mrow span{font-size:13px;color:var(--mute);text-align:center;font-weight:700}
+.crow{border-top:1px solid var(--line);min-height:46px}
+.crow b{font-size:15px;padding-right:10px;line-height:1.2}
+.bar{height:22px;border-radius:999px;background:var(--blue);margin:0 2px}
+.bar.a{background:var(--acc)}
+.legend{font-size:15px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:26px;height:12px;border-radius:9px;background:var(--blue);vertical-align:middle;margin:0 6px 0 0}
+.legend i.a{background:var(--acc);margin-left:16px}
+/* pays */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--sky);color:var(--ink);font:800 18px Outfit,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:800px){.panel{grid-template-columns:minmax(0,1fr)}}
+.flow{list-style:none;margin:0;padding:0;border-left:4px solid var(--blue);padding-left:22px}
+.flow li{position:relative;margin-bottom:18px}
+.flow li::before{content:"";position:absolute;left:-33px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.flow li:last-child::before{border-color:var(--acc);background:var(--acc)}
+.flow strong{display:block;font-size:18px}
+.flow span{color:var(--mute);font-size:16px}
+.side{background:var(--sky);border-radius:16px;padding:22px}
+.side h3{margin-top:0}
+.side ul{margin:0 0 1em;padding-left:20px}
+.money{font:800 30px/1.1 Outfit;color:var(--accink);margin:4px 0 2px}
+.note{font-size:15px;color:var(--mute)}
+/* checklist */
+.ck{background:var(--deep);color:#fff}
+.ck .lead{color:#dce3ff}
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.ckgrid fieldset{border:0;background:rgba(255,255,255,.08);border-radius:16px;padding:18px;margin:0}
+.ckgrid legend{font:800 19px Outfit;padding:0;margin-bottom:8px;float:left;width:100%}
+.ckgrid label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:16px;clear:both}
+.ckgrid input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.prog{height:14px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin:14px 0 6px;max-width:520px}
+.prog div{height:100%;background:var(--acc);width:0}
+#pct{font-weight:700}
+.reset{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);min-height:44px;border-radius:999px;padding:0 18px;font:600 16px "Source Sans 3";cursor:pointer;margin-top:16px}
+/* faq */
+details{border-top:1px solid var(--line);padding:6px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 19px/1.3 Outfit;padding:12px 0;min-height:44px}
+details p{color:var(--mute)}
+.warn{background:var(--sky);border-left:6px solid var(--acc);border-radius:10px;padding:16px 18px;margin-top:26px;font-size:16px}
+footer{background:var(--deep);color:#dce3ff;font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+footer b{color:#fff;font-family:Outfit;font-size:18px;display:block;margin-bottom:6px}
+footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale"><div class="in">
+  <b>Cap Bourses</b>
+  <div class="scroll">
+    <a href="#etapes">Étapes</a><a href="#bourses">Bourses</a><a href="#calendrier">Calendrier</a><a href="#pays">Démarches par pays</a><a href="#budget">Budget</a><a href="#conseils">Conseils</a><a href="#dossier">Mon dossier</a><a href="#faq">FAQ</a><a href="#partager">Partager</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="accueil"><div class="in">
+  <div>
+    <h1>Obtenir une bourse pour étudier en Europe, aux États-Unis ou au Canada</h1>
+    <p>Les démarches expliquées pas à pas : quelles bourses viser, quand déposer, quels documents réunir et comment obtenir son visa. Gratuit, en français, pour les élèves de terminale comme pour les étudiants en master ou doctorat.</p>
+    <div class="stats">
+      <div><strong>3</strong>destinations</div>
+      <div><strong id="nb">24</strong>bourses détaillées</div>
+      <div><strong>7</strong>pays avec budget estimé</div>
+    </div>
+    <a class="btn" href="#bourses">Trouver une bourse</a><a class="btn ghost" href="#etapes" style="color:#fff">Voir les étapes</a>
+  </div>
+  <svg viewBox="0 0 560 470" role="img" aria-label="Globe montrant des trajets en avion depuis l'Afrique vers l'Europe, les États-Unis et le Canada">
+    <defs>
+      <radialGradient id="oc" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#5f86ff"/><stop offset="1" stop-color="#0f2391"/></radialGradient>
+      <clipPath id="gc"><circle cx="280" cy="240" r="200"/></clipPath>
+    </defs>
+    <ellipse cx="290" cy="455" rx="170" ry="12" fill="#0a1a6e" opacity=".45"/>
+    <circle cx="280" cy="240" r="200" fill="url(#oc)"/>
+    <g clip-path="url(#gc)">
+      <!-- Amérique du Nord -->
+      <path d="M60 88c40-30 110-38 160-22 22 8 18 30 2 44-14 12-10 30-26 42-18 14-40 6-52 22-10 14-4 34-22 40-16 6-30-10-40-26C64 162 40 120 60 88z" fill="#ffd8cc"/>
+      <path d="M150 168c-10 14-4 34-22 40-16 6-30-10-40-26 10 6 26 10 36 2 10-8 14-14 26-16z" fill="#f0b6a6"/>
+      <!-- Amérique du Sud -->
+      <path d="M150 262c22-6 44 6 50 28 6 24-8 46-18 72-8 22-20 44-34 40-12-4-8-30-12-52-4-26-14-42-6-62 4-14 10-24 20-26z" fill="#ffd8cc"/>
+      <!-- Europe -->
+      <path d="M318 86c18-14 48-18 70-8 14 6 10 22-2 28-10 4-20 0-26 10-6 10 4 20-6 26-12 8-30 4-40-6-12-12-14-36 4-50z" fill="#ffd8cc"/>
+      <!-- Afrique -->
+      <path d="M300 168c26-8 66-10 92 4 22 12 26 38 18 60-10 26-30 40-34 70-4 28-22 52-40 50-16-2-20-26-26-48-6-24-24-36-30-62-6-30 0-66 20-74z" fill="#ffd8cc"/>
+      <path d="M410 232c-10 26-30 40-34 70-4 28-22 52-40 50 18-12 22-36 26-60 4-28 28-44 48-60z" fill="#f0b6a6"/>
+      <circle cx="420" cy="300" r="12" fill="#ffd8cc"/>
+    </g>
+    <circle cx="280" cy="240" r="200" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+    <ellipse cx="220" cy="140" rx="70" ry="34" fill="#ffffff" opacity=".12" transform="rotate(-25 220 140)"/>
+    <!-- trajets -->
+    <g fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round">
+      <path d="M330 226C330 170 345 135 352 112"/>
+      <path d="M330 226C280 120 200 100 150 128"/>
+      <path d="M330 226C290 70 180 40 120 84"/>
+    </g>
+    <!-- départ -->
+    <circle cx="330" cy="226" r="11" fill="#ff5a3c" stroke="#fff" stroke-width="3"/>
+    <!-- arrivées -->
+    <g fill="#ffffff" stroke="#ff5a3c" stroke-width="4">
+      <circle cx="352" cy="108" r="8"/><circle cx="150" cy="128" r="8"/><circle cx="118" cy="82" r="8"/>
+    </g>
+    <!-- avion -->
+    <g transform="translate(248 108) rotate(-115)"><path d="M0-14 4-4 16 2 16 6 4 3 3 12 7 15 7 18 0 16-7 18-7 15-3 12-4 3-16 6-16 2-4-4z" fill="#fff"/></g>
+    <!-- étiquettes -->
+    <g font-family="Outfit, sans-serif" font-weight="800" font-size="19">
+      <g><rect x="372" y="64" width="92" height="32" rx="16" fill="#ff5a3c"/><text x="418" y="86" fill="#fff" text-anchor="middle">Europe</text></g>
+      <g><rect x="18" y="128" width="126" height="32" rx="16" fill="#ffffff"/><text x="81" y="150" fill="#1f3fd1" text-anchor="middle">États-Unis</text></g>
+      <g><rect x="16" y="30" width="96" height="32" rx="16" fill="#ffffff"/><text x="64" y="52" fill="#1f3fd1" text-anchor="middle">Canada</text></g>
+      <g><rect x="352" y="236" width="150" height="32" rx="16" fill="#0d1433"/><text x="427" y="258" fill="#fff" text-anchor="middle">Votre départ</text></g>
+    </g>
+    <!-- toque -->
+    <g transform="translate(470 360)">
+      <ellipse cx="0" cy="44" rx="46" ry="8" fill="#0a1a6e" opacity=".5"/>
+      <path d="M-30 6v22c0 10 60 10 60 0V6z" fill="#0d1433"/>
+      <path d="M-56 0 0-24 56 0 0 24z" fill="#16226b"/><path d="M-56 0 0 24 56 0 0 18z" fill="#0d1433"/>
+      <path d="M0 0 38 8v24" fill="none" stroke="#ff5a3c" stroke-width="4"/><circle cx="38" cy="34" r="6" fill="#ff5a3c"/>
+    </g>
+  </svg>
+</div></header>
+
+<section class="band" id="etapes"><div class="in">
+  <h2>Sept étapes, dans cet ordre, sur 12 à 18 mois</h2>
+  <p class="lead">La plupart des candidats échouent par manque de temps, pas par manque de niveau. Les bourses se décident souvent un an avant la rentrée : commencez dès que vous savez ce que vous voulez étudier.</p>
+  <ol class="steps">
+    <li><span class="when">18 mois avant</span><h3>Définir son projet</h3><p>Filière, niveau (licence, master, doctorat), pays, budget. Notez 5 à 10 programmes qui vous correspondent.</p></li>
+    <li><span class="when">15 mois avant</span><h3>Passer les tests</h3><p>Anglais : IELTS, TOEFL ou Duolingo. Français : TCF ou DELF/DALF. États-Unis : SAT/ACT en licence, parfois GRE/GMAT en master.</p></li>
+    <li><span class="when">14 mois avant</span><h3>Choisir ses bourses</h3><p>Repérez celles du gouvernement, de l'université et des fondations. Vérifiez l'éligibilité de votre nationalité et la date limite.</p></li>
+    <li><span class="when">12 mois avant</span><h3>Monter le dossier</h3><p>Relevés de notes, diplômes traduits, CV, lettre de motivation, 2 ou 3 lettres de recommandation, passeport valide.</p></li>
+    <li><span class="when">8–12 mois avant</span><h3>Candidater</h3><p>Admission et bourse en parallèle. Certaines bourses exigent d'être admis d'abord, d'autres l'inverse.</p></li>
+    <li><span class="when">4–6 mois avant</span><h3>Recevoir les réponses</h3><p>Entretiens éventuels, lettre d'admission, notification de bourse. Comparez les offres avant d'accepter.</p></li>
+    <li><span class="when">3 mois avant</span><h3>Visa et départ</h3><p>Preuve de fonds, assurance, logement, rendez-vous consulaire. Ne réservez le billet qu'après le visa.</p></li>
+  </ol>
+</div></section>
+
+<section class="band cat" id="bourses"><div class="in">
+  <h2>Catalogue des bourses</h2>
+  <p class="lead">Filtrez par destination et par niveau. Informations vérifiées le 22 décembre 2026 sur les sites officiels des organismes. Elles changent chaque année : confirmez toujours sur le site officiel avant de candidater.</p>
+  <div class="filters">
+    <div><label class="f" for="q">Rechercher</label><input type="search" id="q" placeholder="Ex. : ingénierie, Allemagne, doctorat, entièrement financée…"></div>
+    <div><label class="f" for="lvl">Niveau</label><select id="lvl"><option value="">Tous les niveaux</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Professionnel</option></select></div>
+    <div><label class="f" for="cov">Financement</label><select id="cov"><option value="">Tous</option><option value="complet">Complet (frais + vie)</option><option value="partiel">Partiel</option></select></div>
+    <div><label class="f" for="srt">Trier par</label><select id="srt"><option value="d">Date limite la plus proche</option><option value="n">Nom</option></select></div>
+  </div>
+  <div class="chips" role="group" aria-label="Destination">
+    <button class="chip" data-r="" aria-pressed="true">Toutes</button>
+    <button class="chip" data-r="Europe" aria-pressed="false">Europe</button>
+    <button class="chip" data-r="États-Unis" aria-pressed="false">États-Unis</button>
+    <button class="chip" data-r="Canada" aria-pressed="false">Canada</button>
+    <button class="chip" data-r="Côte d'Ivoire" aria-pressed="false">Pour les Ivoiriens</button>
+    <button class="chip" data-r="fav" aria-pressed="false" id="favchip">Mes favoris (0)</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</div></section>
+
+<section class="band" id="calendrier"><div class="in">
+  <h2>Quand déposer : les fenêtres habituelles</h2>
+  <p class="lead">Périodes typiques d'ouverture des candidatures pour une rentrée en septembre de l'année suivante. Les dates exactes sont publiées chaque année par chaque programme.</p>
+  <div class="cal"><div class="grid" id="cal"></div></div>
+  <p class="legend"><i></i>Candidature ouverte<i class="a"></i>Dépôt via l'université ou l'ambassade (date interne souvent plus tôt)</p>
+</div></section>
+
+<section class="band" id="pays" style="background:var(--sky)"><div class="in">
+  <h2>Démarches d'admission et de visa par destination</h2>
+  <div class="tabs" role="tablist" aria-label="Destination">
+    <button class="tab" role="tab" id="t-eu" aria-selected="true" aria-controls="p">Europe</button>
+    <button class="tab" role="tab" id="t-us" aria-selected="false" aria-controls="p">États-Unis</button>
+    <button class="tab" role="tab" id="t-ca" aria-selected="false" aria-controls="p">Canada</button>
+  </div>
+  <div id="p" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="budget"><div class="in">
+  <h2>Calculer son budget et ce qu'il reste à financer</h2>
+  <p class="lead">Choisissez une destination pour pré-remplir des ordres de grandeur, puis remplacez-les par les chiffres de votre université et de votre bourse.</p>
+  <div class="bud">
+    <form id="bf" class="bform">
+      <div style="grid-column:1/-1"><label class="f" for="bd">Destination</label><select id="bd"></select></div>
+      <div><label class="f" for="bt">Frais de scolarité par an</label><input type="number" inputmode="numeric" min="0" step="100" id="bt"></div>
+      <div><label class="f" for="bv">Coût de la vie par mois</label><input type="number" inputmode="numeric" min="0" step="10" id="bv"></div>
+      <div><label class="f" for="bm">Nombre de mois</label><input type="number" inputmode="numeric" min="1" max="24" id="bm" value="12"></div>
+      <div><label class="f" for="bo">Visa, voyage, installation</label><input type="number" inputmode="numeric" min="0" step="50" id="bo"></div>
+      <div><label class="f" for="bb">Bourse obtenue pour la période</label><input type="number" inputmode="numeric" min="0" step="100" id="bb" value="0"></div>
+    </form>
+    <div class="bres" aria-live="polite">
+      <p class="note">Coût total de la première année</p><p class="big" id="rt">0</p>
+      <div class="brow"><span>Scolarité</span><div class="bt"><div id="g1"></div></div><b id="v1"></b></div>
+      <div class="brow"><span>Vie</span><div class="bt"><div id="g2"></div></div><b id="v2"></b></div>
+      <div class="brow"><span>Autres</span><div class="bt"><div id="g3"></div></div><b id="v3"></b></div>
+      <div class="brow"><span>Bourse</span><div class="bt"><div id="g4" class="ok"></div></div><b id="v4"></b></div>
+      <p class="note" style="margin-top:16px">Reste à financer (famille, épargne, prêt, travail)</p><p class="big acc" id="rr">0</p>
+      <p class="note" id="bn"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="conseils"><div class="in">
+  <h2>Réussir son dossier : ce que les jurys lisent vraiment</h2>
+  <p class="lead">Un jury lit des centaines de dossiers. Il retient ceux qui montrent un projet précis, des preuves concrètes et un lien clair avec la bourse.</p>
+  <div class="tips">
+    <div class="tip"><h3>Lettre de motivation en 5 paragraphes</h3>
+      <ol id="plan"><li>Accroche : un fait ou une expérience qui explique votre choix d'études.</li><li>Parcours : vos résultats et réalisations, avec des chiffres.</li><li>Pourquoi ce programme et ce pays : cours, professeurs, laboratoires cités par leur nom.</li><li>Pourquoi cette bourse : comment vous incarnez ses valeurs (leadership, retour au pays, impact).</li><li>Projet après les études : métier visé et impact attendu dans votre pays.</li></ol>
+      <button class="copy" id="cp">Copier ce plan</button></div>
+    <div class="tip"><h3>Lettres de recommandation</h3><ul><li>Choisissez des personnes qui vous connaissent bien plutôt qu'un titre prestigieux.</li><li>Demandez-les au moins 4 semaines avant la date limite.</li><li>Fournissez votre CV, vos notes et la description de la bourse.</li><li>Elles doivent arriver depuis l'adresse officielle du recommandant, jamais rédigées par vous.</li></ul></div>
+    <div class="tip"><h3>Erreurs qui éliminent</h3><ul><li><span class="no">Lettre générique</span> envoyée à plusieurs bourses sans adaptation.</li><li><span class="no">Dépôt le dernier jour</span> : les plateformes saturent.</li><li><span class="no">Documents manquants</span> ou traductions non certifiées.</li><li><span class="no">Dépasser la limite de mots</span> d'un essai.</li><li><span class="no">Nom différent</span> entre passeport, diplômes et formulaire.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band ck" id="dossier"><div class="in">
+  <h2>Mon dossier de candidature</h2>
+  <p class="lead">Cochez au fur et à mesure. Votre progression reste enregistrée dans ce navigateur.</p>
+  <div class="prog"><div id="bar"></div></div>
+  <p><span id="pct">0 %</span> du dossier prêt</p>
+  <div class="ckgrid" id="ck"></div>
+  <button class="reset" id="rs">Tout décocher</button>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+  <h2>Questions fréquentes</h2>
+  <div id="fq"></div>
+  <div class="warn"><strong>Attention aux arnaques.</strong> Aucune bourse officielle ne demande de payer des « frais de dossier » à un particulier, sur un compte personnel ou par transfert d'argent. Les seuls frais normaux sont ceux des universités, des tests de langue, de Campus France, du visa ou les frais d'inscription publiés par l'État (par exemple via TrésorPay), payés sur leurs plateformes officielles. Méfiez-vous des promesses de « bourse garantie » sur les réseaux sociaux.</div>
+</div></section>
+
+<section class="band share" id="partager"><div class="in">
+  <h2>Partagez le guide à ceux qui en ont besoin</h2>
+  <p class="lead">Un élève, un étudiant, un parent ou un groupe de classe : un partage peut changer un parcours.</p>
+  <div class="sh">
+    <a class="btn" href="https://wa.me/?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">WhatsApp</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">Facebook</a>
+    <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">LinkedIn</a>
+    <a class="btn" href="https://x.com/intent/post?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">X</a>
+    <button class="btn" id="cl">Copier le lien</button>
+  </div>
+  <p class="note" id="lk">https://claude.ai/artifact/6R3R6ABYpUJX58kktsGorg</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b>Cap Bourses</b>Guide d'information indépendant pour les élèves et étudiants. Informations vérifiées le 22 décembre 2026 sur les sites officiels des organismes ; seuls ces sites font foi.</div>
+  <div><b>Europe</b><ul>
+    <li><a href="https://www.campusfrance.org/fr">Campus France</a></li>
+    <li><a href="https://www.daad.de/en/">DAAD (Allemagne)</a></li>
+    <li><a href="https://www.chevening.org">Chevening (Royaume-Uni)</a></li>
+    <li><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en">Catalogue Erasmus Mundus</a></li></ul></div>
+  <div><b>États-Unis</b><ul>
+    <li><a href="https://educationusa.state.gov">EducationUSA</a></li>
+    <li><a href="https://foreign.fulbrightonline.org">Fulbright Foreign Student</a></li>
+    <li><a href="https://studyinthestates.dhs.gov">Study in the States</a></li>
+    <li><a href="https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html">Visa étudiant (travel.state.gov)</a></li></ul></div>
+  <div><b>Canada</b><ul>
+    <li><a href="https://www.educanada.ca">ÉduCanada</a></li>
+    <li><a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada.html">IRCC : étudier au Canada</a></li>
+    <li><a href="https://www.quebec.ca/immigration/etudier-quebec">Étudier au Québec</a></li>
+    <li><a href="https://www.scholarships-bourses.gc.ca">Bourses du Canada</a></li></ul></div>
+</div></footer>
+
+<script>
+{
+const B=[
+// Côte d'Ivoire (sources officielles vérifiées le 22/12/2026)
+{e:7,n:"Bourses d'études à l'étranger de l'enseignement technique (DOBM)",r:"Côte d'Ivoire",c:"Pays étrangers (dont le Canada)",l:["Licence","Master","Professionnel"],cov:"variable",m:"Bourse de l'État ivoirien. 125 places en 2026-2027, réparties par filière (industrie, mécanique, énergie, IA et data, cybersécurité, aéronautique, hôtellerie…)",d:"Session 2026-2027 : du 20 mai au 17 juillet 2026 en ligne ; copie papier du dossier à la DOBM (Cocody Angré) jusqu'au 21 juillet 2026",w:"Ivoiriens titulaires d'un CAP, BEP, BP, BTS, d'une licence professionnelle (filière scientifique ou technique) ou admis au Bac avec au moins la mention « Assez bien ». Âge maximum : 27 ans en 1er cycle, 30 ans en 2e cycle",x:"Ministère délégué chargé de l'Enseignement technique, Direction de l'Orientation, des Bourses et de la Mobilité. Pièces : préinscription dans l'établissement d'accueil, certificat de nationalité, diplômes et relevés de notes, engagement décennal à revenir enseigner en Côte d'Ivoire, lettre d'intention du permis d'études pour le Canada. Frais d'inscription : 10 000 FCFA non remboursables, payés en ligne via TrésorPay. Renouvellement pour les boursiers en cours : du 11 mai au 21 juillet 2026.",u:"https://www.dobmfp.com/attribution-bourse-hci"},
+{e:9,n:"Secours financier hors Côte d'Ivoire (MESRS / DOB)",r:"Côte d'Ivoire",c:"Pays étrangers",l:["Licence","Master","Doctorat"],cov:"variable",m:"Aide financière de l'État (montant non publié dans le communiqué)",d:"Session 2026-2027 : inscription en ligne à partir du 2 septembre 2026, dépôt des dossiers à la DOB jusqu'au 25 septembre 2026",w:"Étudiants ivoiriens inscrits dans un établissement à l'étranger (la demande peut être faite par les parents)",x:"Direction de l'Orientation et des Bourses du ministère de l'Enseignement supérieur. Pièces : copie du Bac, derniers résultats, certificat de scolarité de l'année en cours, cursus détaillé depuis le Bac. Dépôt à la DOB, Djorogobité, avenue Koné Meyliet.",u:"https://inscription.mesrs-ci.net/dob"},
+{e:0,n:"Bourses de coopération internationale (ministère des Affaires étrangères)",r:"Côte d'Ivoire",c:"Pays partenaires (en décembre 2026 : Chine, Algérie, Brésil, Maurice)",l:["Licence","Master","Doctorat","Professionnel"],cov:"variable",m:"Selon l'offre de chaque pays (détails sur le portail)",d:"Toute l'année, chaque offre a sa date limite (ex. Algérie et Brésil : 31/12/2026 ; Maurice : 22/02/2027)",w:"Étudiants, chercheurs et professionnels ivoiriens",x:"Portail officiel du ministère des Affaires étrangères qui rassemble plus de 160 offres de bourses de pays et d'organisations partenaires, avec conditions, délais et contacts. Inscription gratuite dans un espace personnel pour postuler et suivre sa demande.",u:"https://bourses.diplomatie.gouv.ci/"},
+// Europe
+{e:1,n:"Erasmus Mundus (masters conjoints)",r:"Europe",c:"Plusieurs pays européens",l:["Master"],cov:"complet",m:"Bourse de l'Union européenne pour les meilleurs candidats (tous les masters n'en proposent pas : vérifiez sur le site du master)",d:"Pour la plupart des masters : d'octobre à janvier, pour une rentrée l'année suivante",w:"Étudiants de master du monde entier",x:"Masters proposés par plusieurs universités de différents pays. Consultez le catalogue Erasmus Mundus, puis postulez directement auprès du consortium du master choisi.",u:"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"},
+{e:1,n:"Bourse d'excellence Eiffel",r:"Europe",c:"France",l:["Master","Doctorat"],cov:"partiel",m:"1 200 € par mois en master, environ 2 000 € en doctorat, plus voyage, assurance et activités culturelles",d:"Session 2027 : appel ouvert le 2 octobre 2026 ; l'établissement français dépose le dossier avant le 6 janvier 2027 ; résultats vers le 12 avril 2027",w:"Étudiants étrangers de 29 ans maximum (master) ou 35 ans maximum (doctorat)",x:"Programme du ministère français de l'Europe et des Affaires étrangères. C'est l'établissement français qui présente la candidature : contactez le service international de l'école ou université qui vous admet.",u:"https://www.campusfrance.org/fr/eiffel"},
+{e:0,n:"Bourses DAAD",r:"Europe",c:"Allemagne",l:["Master","Doctorat"],cov:"complet",m:"Montants selon le programme (voir la base de données DAAD)",d:"⚠ Depuis la cyberattaque du 17 décembre 2026, le portail de candidature est fermé ; les dates limites jusqu'au 10 janvier seront prolongées",w:"Selon le programme",x:"Office allemand d'échanges universitaires. Suivez les annonces sur la page d'information officielle du DAAD et méfiez-vous des e-mails suspects qui se font passer pour le DAAD.",u:"https://www.daad-interim.de/de/"},
+{e:0,n:"Chevening",r:"Europe",c:"Royaume-Uni",l:["Master"],cov:"complet",m:"Bourse complète du gouvernement britannique pour un master d'un an",d:"Date limite sur la page de votre pays ; offre inconditionnelle d'une université britannique à fournir avant le 8 juillet 2027",w:"Citoyens d'un pays éligible, avec au moins 2 ans d'expérience professionnelle après la licence (2 800 heures) et l'engagement de rentrer 2 ans dans son pays",x:"Il faut postuler à 3 masters britanniques différents. Entretiens et résultats à partir de mi-juin.",u:"https://www.chevening.org/scholarships/"},
+{e:0,n:"Commonwealth Master's Scholarships",r:"Europe",c:"Royaume-Uni",l:["Master","Doctorat"],cov:"complet",m:"Bourse du gouvernement britannique (FCDO)",d:"Session 2027-2028 close ; prochaine session annoncée sur le site",w:"Ressortissants de pays du Commonwealth à revenu faible ou intermédiaire qui ne pourraient pas financer seuls leurs études",x:"Master à temps plein dans une université britannique, en général après nomination par une agence de votre pays. Il existe aussi des bourses de doctorat.",u:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"},
+{e:0,n:"Swiss Government Excellence Scholarships",r:"Europe",c:"Suisse",l:["Doctorat"],cov:"complet",m:"2 450 CHF par mois",d:"Selon le pays (voir la fiche de votre pays sur le site)",w:"Chercheurs en début de carrière titulaires d'un master, 35 ans maximum, de 183 pays",x:"Recherche (12 mois) ou doctorat (36 mois). Il faut un professeur en Suisse qui accepte d'encadrer le projet. La candidature est gratuite : le gouvernement suisse met en garde contre les fausses offres qui demandent de l'argent.",u:"https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"},
+{e:0,n:"Swedish Institute (SI Scholarship for Global Professionals)",r:"Europe",c:"Suède",l:["Master"],cov:"complet",m:"Frais de scolarité, 12 000 SEK par mois, 15 000 SEK de frais de voyage, assurance",d:"Ouverture le 8 février ; il faut d'abord avoir candidaté au master via University Admissions",w:"Citoyens de 34 pays seulement (dont Kenya, Nigeria, Rwanda, Sénégal, Afrique du Sud, Maroc, Égypte…). La Côte d'Ivoire n'est pas dans la liste. 3 000 heures d'expérience professionnelle exigées pour la plupart des pays",x:"Programme de leadership pour professionnels. Liste complète des pays sur le site.",u:"https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"},
+{e:0,n:"NL Scholarship (ex-Holland Scholarship)",r:"Europe",c:"Pays-Bas",l:["Licence","Master"],cov:"partiel",m:"5 000 € la première année (ne couvre pas tous les frais)",d:"Candidatures 2027-2028 ouvertes ; date limite propre à chaque établissement",w:"Étudiants hors Espace économique européen, en licence ou master à temps plein dans un établissement participant",x:"La liste des établissements participants change chaque année.",u:"https://www.studyinnl.org/finances/nl-scholarship"},
+{e:0,n:"Bourses ARES (formations internationales)",r:"Europe",c:"Belgique (Fédération Wallonie-Bruxelles)",l:["Licence","Master","Professionnel"],cov:"complet",m:"Bourse de la coopération belge",d:"Appel 2027-2028 clôturé ; prochain appel en août 2027",w:"Résidents permanents des 18 pays partenaires de l'ARES (en Afrique de l'Ouest : Sénégal, Burkina Faso, Niger, Bénin), diplômés avec expérience professionnelle. La Côte d'Ivoire n'en fait pas partie",x:"Bachelier, master de spécialisation d'un an ou formation continue de 6 mois dans un établissement francophone belge, sur un thème lié au développement.",u:"https://www.ares-ac.be/fr/bourses"},
+{e:0,n:"Bourses du gouvernement italien (MAECI)",r:"Europe",c:"Italie",l:["Master","Doctorat"],cov:"partiel",m:"Voir l'appel officiel",d:"Le prochain appel sera publié sur le site Study in Italy",w:"Étudiants étrangers (conditions dans l'appel)",x:"Bourses du ministère italien des Affaires étrangères. L'appel 2025-2026 est clos ; surveillez le site pour le suivant.",u:"https://studyinitaly.esteri.it/ListaBandi"},
+{e:0,n:"Gates Cambridge",r:"Europe",c:"Royaume-Uni",l:["Master","Doctorat"],cov:"complet",m:"Coût complet des études, plus 23 152 £ par an pour vivre (taux 2026-2027)",d:"Avec la candidature au cours de l'Université de Cambridge",w:"Citoyens de tout pays hors Royaume-Uni",x:"Environ 70 bourses par an, dont deux tiers pour des doctorats.",u:"https://www.gatescambridge.org/apply/eligibility/"},
+{e:8,n:"Bourse Rhodes (Afrique de l'Ouest)",r:"Europe",c:"Royaume-Uni",l:["Master","Doctorat"],cov:"complet",m:"Bourse complète pour étudier à l'Université d'Oxford",d:"Session 2026 : du 1er juin au 27 août 2026 ; réouverture en 2027 pour une entrée à Oxford en 2028",w:"3 bourses par an pour l'Afrique de l'Ouest, dont la Côte d'Ivoire, le Bénin, le Burkina Faso, le Ghana, la Guinée, le Mali, le Niger, le Nigeria, le Sénégal et le Togo",x:"Lisez les « Information for Candidates » de la circonscription Afrique de l'Ouest (critères d'âge et de diplôme).",u:"https://www.rhodeshouse.ox.ac.uk/scholarships/applications/west-africa/"},
+{e:1,n:"Stipendium Hungaricum",r:"Europe",c:"Hongrie",l:["Licence","Master","Doctorat"],cov:"complet",m:"Frais de scolarité couverts et aide au logement",d:"Candidatures 2027-2028 ouvertes ; dépôt avant le 15 janvier 2027",w:"Ressortissants des pays partenaires (« Sending Partners ») du programme",x:"La candidature se fait en ligne et auprès de l'autorité partenaire de votre pays. Inscription gratuite : n'utilisez pas d'agence payante.",u:"https://stipendiumhungaricum.hu/apply/"},
+{e:0,n:"Bourses VLIR-UOS (ICP Connect)",r:"Europe",c:"Belgique (Flandre)",l:["Licence","Master"],cov:"complet",m:"Bourse de la coopération belge pour des programmes en anglais",d:"Appel 2027-2028 ouvert ; date limite propre à chaque programme",w:"Nationaux et résidents de 25 pays (dont Bénin, Burkina Faso, Burundi, Cameroun, RD Congo, Guinée, Niger, Sénégal). La Côte d'Ivoire n'en fait pas partie. Âge maximum : 35 ans (45 ans pour un master avancé)",x:"Programmes internationaux dans les universités flamandes.",u:"https://www.vliruos.be/icp-connect-scholarship-country-list"},
+{e:0,n:"Bourses Émile-Boutmy (Sciences Po)",r:"Europe",c:"France",l:["Licence","Master"],cov:"partiel",m:"Licence : exonération totale ou de 9 500 € ; master : 18 500 € d'exonération par an pendant 2 ans",d:"Avec la candidature d'admission",w:"Premiers candidats hors Union européenne, dont le foyer ne paie pas d'impôts dans l'UE, admis en licence ou en master",x:"Non cumulable avec une autre bourse de Sciences Po. Certains masters et doubles diplômes sont exclus.",u:"https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/"},
+{e:0,n:"Amsterdam Merit Scholarships (Université d'Amsterdam)",r:"Europe",c:"Pays-Bas",l:["Master"],cov:"partiel",m:"Montant selon la faculté",d:"Date limite propre à chaque faculté",w:"Étudiants avec un passeport hors UE/EEE ayant candidaté à un master de l'Université d'Amsterdam",x:"Remplace les anciennes Amsterdam Excellence Scholarships. Dossier à déposer auprès de la faculté.",u:"https://www.uva.nl/en/education/fees-and-funding/masters-scholarships-and-loans/amsterdam-merit-scholarship"},
+{e:11,n:"ETH Excellence Scholarship & Opportunity Programme",r:"Europe",c:"Suisse",l:["Master"],cov:"complet",m:"Couvre la totalité des frais d'études et de vie pendant le master, plus mentorat",d:"Fenêtre de candidature du 1er au 30 novembre 2026 pour une rentrée en 2027",w:"Excellents candidats à un master de l'ETH Zurich",x:"Bourse de l'ETH Zurich et de sa fondation.",u:"https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html"},
+{e:12,n:"Clarendon Fund (Oxford)",r:"Europe",c:"Royaume-Uni",l:["Master","Doctorat"],cov:"complet",m:"Plus de 200 bourses complètes par an",d:"Candidater au cours d'Oxford avant la date de décembre ou de janvier",w:"Toutes nationalités, toutes disciplines",x:"Pas de dossier séparé : tous les candidats aux masters et doctorats d'Oxford qui respectent la date limite sont étudiés.",u:"https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon"},
+{e:0,n:"Government of Ireland International Education Scholarships",r:"Europe",c:"Irlande",l:["Licence","Master","Doctorat"],cov:"partiel",m:"Voir l'appel 2027",d:"Les informations de l'appel 2027 seront publiées sur le site",w:"Étudiants internationaux exceptionnels",x:"Programme très compétitif de l'autorité irlandaise de l'enseignement supérieur (HEA).",u:"https://hea.ie/policy/internationalisation/goi-ies/"},
+{e:0,n:"Aga Khan Foundation International Scholarship",r:"Europe",c:"Plusieurs pays",l:["Master","Doctorat"],cov:"partiel",m:"Moitié bourse, moitié prêt à rembourser",d:"Voir le contact de votre pays",w:"Étudiants de certains pays (ex. Kenya, Madagascar, Mozambique, Tanzanie, Ouganda, Égypte) sans autre moyen de financement. La Côte d'Ivoire n'est pas citée",x:"Priorité aux masters ; entrée en première année seulement. Pas d'études au Royaume-Uni ni en Russie.",u:"https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"},
+// États-Unis
+{e:0,n:"Fulbright Foreign Student Program",r:"États-Unis",c:"États-Unis",l:["Master","Doctorat"],cov:"complet",m:"Bourse du gouvernement américain (environ 4 000 par an dans le monde)",d:"Selon l'ambassade des États-Unis ou la commission Fulbright de votre pays",w:"Diplômés de licence avec un bon dossier",x:"Candidature auprès de l'ambassade des États-Unis de votre pays. Visa J-1 avec obligation de résider 2 ans dans votre pays après la bourse.",u:"https://foreign.fulbrightonline.org/apply"},
+{e:0,n:"Hubert H. Humphrey Fellowship",r:"États-Unis",c:"États-Unis",l:["Professionnel"],cov:"complet",m:"Programme de 10 mois",d:"Selon l'ambassade des États-Unis",w:"Professionnels en milieu de carrière engagés dans le service public",x:"Pas un diplôme : études et expériences professionnelles dans une université américaine. Candidats repérés par les ambassades et commissions Fulbright.",u:"https://www.humphreyfellowship.org/how-to-apply/"},
+{e:0,n:"Mastercard Foundation Scholars",r:"États-Unis",c:"Afrique, Amérique du Nord et ailleurs",l:["Licence","Master"],cov:"complet",m:"Bourses pour jeunes Africains (plus de 58 000 attribuées)",d:"Selon chaque établissement partenaire",w:"Jeunes Africains talentueux et engagés",x:"On postule directement à l'établissement partenaire choisi. Frais de candidature remboursés si vous êtes sélectionné.",u:"https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/"},
+{e:0,n:"Aide financière des universités américaines (licence)",r:"États-Unis",c:"États-Unis",l:["Licence"],cov:"partiel",m:"Calculée sur la différence entre le coût des études et ce que peut payer la famille",d:"Avec la candidature d'admission",w:"Étudiants internationaux (selon chaque université)",x:"La plupart des bourses ne couvrent qu'une partie des frais et certaines ne sont pas ouvertes aux étudiants internationaux de première année. Un conseiller EducationUSA peut vous aider gratuitement.",u:"https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/finance-your-studies/undergraduate.html"},
+{e:0,n:"Assistanat de recherche ou d'enseignement",r:"États-Unis",c:"États-Unis",l:["Master","Doctorat"],cov:"complet",m:"Exonération des frais et/ou allocation en échange d'un travail",d:"Jusqu'à 18 mois avant la rentrée",w:"Étudiants de master ou de doctorat",x:"Très courant en doctorat. Contactez les professeurs du département qui vous intéresse.",u:"https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/finance-your-studies/graduate.html"},
+{e:0,n:"AAUW International Fellowships",r:"États-Unis",c:"États-Unis",l:["Master","Doctorat"],cov:"partiel",m:"20 000 $ (master) ou 25 000 $ (doctorat)",d:"Session 2027-2028 close",w:"Femmes non américaines, en master ou doctorat en sciences, technologie, ingénierie ou mathématiques, avec une moyenne d'au moins 3,5 sur 4",x:"Études à temps plein aux États-Unis.",u:"https://www.aauw.org/resources/programs/fellowships-grants/aauw-international-fellowships/"},
+{e:0,n:"Knight-Hennessy (Stanford)",r:"États-Unis",c:"États-Unis",l:["Master","Doctorat"],cov:"complet",m:"Frais de scolarité jusqu'à 3 ans, allocation de vie et voyage annuel",d:"Session 2027 close (candidature au diplôme de Stanford avant le 1er décembre 2026)",w:"Toutes nationalités ; licence obtenue moins de 7 ans avant l'entrée",x:"Programme de leadership en plus du diplôme de Stanford.",u:"https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility"},
+{e:2,n:"Joint Japan/World Bank (JJ/WBGSP)",r:"États-Unis",c:"Plusieurs pays, dont les États-Unis",l:["Master"],cov:"complet",m:"Bourse financée par le Japon",d:"Fenêtre 1 : date limite le 26 février 2027",w:"Ressortissants de pays éligibles, dont la Côte d'Ivoire ; licence depuis au moins 3 ans et 3 ans d'emploi rémunéré dans le développement",x:"Master dans un programme partenaire ; il faut être admis sans condition avant la date limite.",u:"https://www.worldbank.org/en/programs/scholarships"},
+// Canada
+{e:11,n:"Lester B. Pearson (Université de Toronto)",r:"Canada",c:"Canada (Ontario)",l:["Licence"],cov:"complet",m:"Frais de scolarité, livres, frais accessoires et résidence pendant 4 ans",d:"Session 2027 : nomination par le lycée avant le 9 octobre, admission avant le 16 octobre, dossier avant le 6 novembre 2026",w:"Élèves en dernière année de lycée (ou diplômés depuis juin 2026), nommés par leur établissement",x:"Parlez-en tôt à votre proviseur ou conseiller d'orientation.",u:"https://future.utoronto.ca/pearson-scholarships"},
+{e:12,n:"UBC International Scholars",r:"Canada",c:"Canada (Colombie-Britannique)",l:["Licence"],cov:"complet",m:"Selon le besoin financier",d:"Session 2027 close (formulaires jusqu'au 2 décembre 2026)",w:"Premier diplôme de licence, besoin financier important, engagement dans la communauté",x:"Les candidats à ce programme ne sont pas considérés pour les bourses au mérite de UBC.",u:"https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"},
+{e:0,n:"Exemption des droits majorés (Québec)",r:"Canada",c:"Canada (Québec)",l:["Licence","Master","Doctorat"],cov:"partiel",m:"Vous payez les droits des Québécois au lieu des droits internationaux",d:"Selon le responsable des exemptions de votre pays",w:"Ressortissants d'une quarantaine de pays signataires. Côte d'Ivoire : 43 exemptions (21 en 1er cycle, 19 en 2e, 3 en 3e cycle)",x:"La candidature doit être recommandée par le responsable de la gestion des exemptions de votre pays.",u:"https://www.quebec.ca/education/etudier-quebec/aide-financiere-etudiants-internationaux/exemption-droits-scolarite-ententes"},
+{e:0,n:"Bourses d'études au Canada (moteur de recherche officiel)",r:"Canada",c:"Canada",l:["Licence","Master","Doctorat"],cov:"partiel",m:"Variable",d:"Variable",w:"Selon chaque bourse",x:"Outil de recherche du gouvernement du Canada (EduCanada) pour trouver les bourses ouvertes aux étudiants étrangers.",u:"https://www.educanada.ca/scholarships-bourses/index.aspx?lang=fra"},
+{e:12,n:"PBEEE du Québec (FRQ)",r:"Canada",c:"Canada (Québec)",l:["Master","Doctorat"],cov:"partiel",m:"Voir le programme",d:"2027-2028 : présélection par l'université (dépôt au FRQ le 27 octobre 2026), puis demande au FRQ avant le 2 décembre 2026",w:"Étudiants étrangers de tous pays, présélectionnés par une université québécoise",x:"Bourses de maîtrise et doctorat en recherche, et de stage postdoctoral.",u:"https://frq.gouv.qc.ca/programme/bourses-dexcellence-pour-etudiantes-etrangeres-et-etudiants-etrangers-pbeee-2027-2028/"},
+{e:0,n:"McCall MacBain (Université McGill)",r:"Canada",c:"Canada (Québec)",l:["Master","Professionnel"],cov:"complet",m:"Master ou diplôme professionnel entièrement financé, plus mentorat",d:"Candidatures ouvertes pour la rentrée 2027",w:"Étudiants canadiens et internationaux engagés dans leur communauté",x:"Programme de leadership interdisciplinaire à McGill ; 30 lauréats en 2026.",u:"https://mccallmacbainscholars.org"},
+{e:0,n:"Exonération partielle (Université d'Ottawa)",r:"Canada",c:"Canada (Ontario)",l:["Licence","Master","Doctorat"],cov:"partiel",m:"Exonération partielle des droits (licence, master) ; bourse doctorale internationale de 45 000 $ sur 5 ans",d:"Avec l'admission",w:"Étudiants internationaux francophones et francophiles, dans un programme en français ou en immersion",x:"Une des voies les plus accessibles pour les francophones au Canada.",u:"https://www.uottawa.ca/etudes/droits-universitaires-soutien-financier/droits-universitaires/droits-scolarite-internationaux"},
+{e:0,n:"Fondation Pierre Elliott Trudeau",r:"Canada",c:"Canada",l:["Doctorat"],cov:"complet",m:"Jusqu'à 50 000 $ par an pendant 3 ans, plus jusqu'à 20 000 $ par an pour la recherche et les déplacements",d:"Voir le site",w:"Doctorants en sciences humaines et sociales, dont les étudiants internationaux déjà inscrits dans une université canadienne (pas ceux qui étudient hors du Canada)",x:"Mentorat et réseau en plus de la bourse.",u:"https://www.fondationtrudeau.ca/bourse/"}
+];
+
+const CAL=[
+["Erasmus Mundus",[10,11,12,1],0],["Eiffel (via l'établissement)",[10,11,12,1],1],["Clarendon (Oxford)",[12,1],0],["Stipendium Hungaricum",[12,1],1],["JJ/WBGSP (fenêtre 1)",[2],0],["Swedish Institute (ouverture)",[2],0],["Rhodes Afrique de l'Ouest",[6,7,8],0],["Lester B. Pearson",[7,8,9,10,11],1],["ETH Excellence",[11],0],["UBC International Scholars",[11,12],1],["PBEEE Québec",[10,11,12],1],["Enseignement technique CI : bourses à l'étranger",[5,6,7],1],["MESRS CI : secours financier hors CI",[9],1]
+];
+
+const ESC=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const st={r:"",q:"",l:"",c:""};
+const FK="capbourses-fav";let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem(FK)||"[]"))}catch(e){}
+const now=new Date().getMonth()+1;
+const ahead=b=>b.e?(b.e-now+12)%12:99;
+const MN=["","janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const badge=b=>!b.e?'':ahead(b)<=1?`<span class="badge">Ferme bientôt</span>`:'';
+let shown=B;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+function draw(){
+  st.q=$("q").value;st.l=$("lvl").value;st.c=$("cov").value;
+  const q=norm(st.q.trim());
+  shown=B.filter(b=>(!st.r||(st.r==="fav"?fav.has(b.n):b.r===st.r))&&(!st.l||b.l.includes(st.l))&&(!st.c||b.cov===st.c)&&(!q||norm([b.n,b.c,b.l.join(" "),b.x,b.w,b.m,b.cov==="complet"?"entierement financee complete":""].join(" ")).includes(q)));
+  shown=[...shown].sort($("srt").value==="n"?(a,b)=>a.n.localeCompare(b.n,"fr"):(a,b)=>ahead(a)-ahead(b));
+  $("favchip").textContent="Mes favoris ("+fav.size+")";
+  $("count").textContent=shown.length+" bourse"+(shown.length>1?"s":"")+" sur "+B.length;
+  $("list").innerHTML=shown.length?shown.map(b=>`<article class="s">
+    <div class="top"><span class="flag">${ESC(b.c)}</span><span>${ESC(b.l.join(" · "))}</span></div>
+    <div class="row"><h3>${ESC(b.n)}${badge(b)}</h3><button class="star" data-n="${ESC(b.n)}" aria-pressed="${fav.has(b.n)}" aria-label="Ajouter aux favoris : ${ESC(b.n)}">★</button></div><p>${ESC(b.x)}</p>
+    <dl><dt>Couvre</dt><dd>${ESC(b.m)}</dd><dt>Pour qui</dt><dd>${ESC(b.w)}</dd><dt>Dépôt</dt><dd>${ESC(b.d)}${b.e?" (clôture habituelle : "+MN[b.e]+")":""}</dd></dl>
+    <a href="${ESC(b.u)}" target="_blank" rel="noopener">Site officiel</a></article>`).join(""):'<p class="empty">${st.r==="fav"?"Aucun favori pour l\'instant : touchez l\'étoile d\'une bourse pour la garder ici.":"Aucune bourse ne correspond. Essayez un autre mot ou retirez un filtre."}</p>';
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  st.r=c.dataset.r;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw();}));
+$("list").addEventListener("click",e=>{const s=e.target.closest(".star");if(!s)return;const n=s.dataset.n;fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem(FK,JSON.stringify([...fav]))}catch(x){}draw();});
+["q","lvl","cov","srt"].forEach(i=>$(i).addEventListener("input",draw));
+addEventListener("claude:export",e=>e.detail.setRows("#list",B.map(b=>({"Bourse":b.n,"Destination":b.c,"Niveau":b.l.join(", "),"Couvre":b.m,"Pour qui":b.w,"Dépôt":b.d,"Description":b.x,"Lien":b.u,"Favori":fav.has(b.n)?"oui":""}))));
+$("nb").textContent=B.length;
+draw();
+
+// calendrier (mois de septembre à août)
+const M=[9,10,11,12,1,2,3,4,5,6,7,8],ML=["sept","oct","nov","déc","janv","févr","mars","avr","mai","juin","juil","août"];
+$("cal").innerHTML=`<div class="mrow"><span></span>${ML.map(m=>`<span>${m}</span>`).join("")}</div>`+CAL.map(([n,ms,a])=>{
+  const idx=ms.map(m=>M.indexOf(m)).sort((x,y)=>x-y),s=idx[0],e=idx[idx.length-1];
+  return `<div class="crow"><b>${n}</b><div class="bar${a?" a":""}" style="grid-column:${s+2}/${e+3}" title="${n}"></div></div>`}).join("");
+
+// pays
+const P={
+"t-eu":{flow:[
+ ["Choisir le pays et vérifier la procédure","En France, Belgique et dans d'autres pays, de nombreux candidats d'Afrique et d'ailleurs passent par la plateforme Études en France de Campus France (pays « à procédure CEF »)."],
+ ["Candidater à l'admission","Plateforme nationale (Études en France, Parcoursup pour la 1re année en France, uni-assist en Allemagne, UCAS au Royaume-Uni) ou site de l'université."],
+ ["Entretien Campus France","Dans les pays concernés : entretien pédagogique pour vérifier votre projet. Frais de dossier payés sur la plateforme officielle."],
+ ["Obtenir l'acceptation et la bourse","Lettre d'admission ou de préinscription, attestation de bourse si vous en avez une."],
+ ["Prouver ses ressources","France : environ 615 € par mois minimum. Allemagne : compte bloqué de 11 904 € par an (992 € par mois en 2026). Une bourse officielle compte comme preuve."],
+ ["Demander le visa long séjour études","Rendez-vous au consulat ou au centre de visas (VFS, TLScontact). Royaume-Uni : Student visa avec CAS de l'université et surtaxe santé (IHS)."],
+ ["À l'arrivée","Valider le visa (VLS-TS en France) en ligne, ouvrir un compte, s'inscrire à la sécurité sociale étudiante."]],
+ side:`<h3>Pourquoi l'Europe</h3><ul><li>Frais publics bas en Allemagne, Norvège, Italie, France (avec exonérations possibles)</li><li>Nombreux programmes en français : France, Belgique, Suisse</li><li>Travail étudiant autorisé à temps partiel (964 h par an en France)</li></ul><h3>Budget de vie mensuel</h3><p class="money">700 à 1 200 €</p><p class="note">Ordre de grandeur selon la ville, hors frais de scolarité. Paris, Londres et Zurich sont nettement plus chers.</p>`},
+"t-us":{flow:[
+ ["Se faire conseiller par EducationUSA","Centres gratuits dans les ambassades et centres culturels américains : choix des universités, tests, aide financière."],
+ ["Passer les tests","TOEFL, IELTS ou Duolingo English Test. SAT ou ACT pour la licence (certaines universités les rendent facultatifs). GRE ou GMAT pour certains masters."],
+ ["Candidater","Common App pour la licence (essai personnel, recommandations, relevés). Directement sur le site des départements pour master et doctorat."],
+ ["Demander l'aide financière","CSS Profile ou formulaire propre à l'université. Le doctorat est souvent financé par un poste d'assistant."],
+ ["Recevoir le formulaire I-20 (ou DS-2019)","L'université l'envoie après admission et preuve de financement. Le DS-2019 concerne le visa J-1 (Fulbright, échanges)."],
+ ["Payer les frais SEVIS et remplir le DS-160","Frais SEVIS I-901 (350 $ pour F-1), formulaire DS-160 en ligne, frais de visa de 185 $, puis rendez-vous. Une « visa integrity fee » d'au moins 250 $ prévue par une loi de 2025 peut s'ajouter à la délivrance : renseignez-vous auprès de l'ambassade."],
+ ["Entretien à l'ambassade","Montrer vos liens avec votre pays, vos fonds et votre projet. Les règles et délais ont beaucoup évolué récemment : vérifiez avant de réserver."]],
+ side:`<h3>Pourquoi les États-Unis</h3><ul><li>Les aides universitaires les plus généreuses au monde pour les meilleurs dossiers</li><li>Doctorats en sciences généralement financés</li><li>Travail sur le campus autorisé (20 h par semaine en cours)</li></ul><h3>Coût annuel affiché</h3><p class="money">30 000 à 90 000 $</p><p class="note">Frais et vie compris, avant aide. Le prix réel après bourse (« net price ») est souvent bien plus bas : utilisez le calculateur de chaque université.</p>`},
+"t-ca":{flow:[
+ ["Choisir un établissement d'enseignement désigné (EED)","Seuls les EED donnent accès au permis d'études. Vérifiez la liste sur le site d'IRCC."],
+ ["Candidater à l'admission","Directement sur le site de l'université ou du cégep, ou via OUAC en Ontario. Tests de langue : IELTS, TOEFL ou TEF/TCF selon la langue."],
+ ["Recevoir la lettre d'acceptation","Au Québec, demandez aussitôt le CAQ (Certificat d'acceptation du Québec) auprès du ministère de l'Immigration du Québec."],
+ ["Obtenir l'attestation provinciale (PAL/TAL)","Exigée par IRCC depuis 2024 pour la plupart des étudiants, dans la limite d'un plafond national. L'établissement vous la fournit."],
+ ["Prouver ses fonds","23 448 $ CA par an pour vivre (personne seule, hors Québec, depuis le 1er septembre 2026), plus la première année de frais de scolarité et le voyage. Le Québec fixe son propre montant."],
+ ["Demander le permis d'études en ligne","Sur le portail d'IRCC, avec données biométriques et parfois examen médical. Comptez plusieurs semaines à plusieurs mois."],
+ ["À l'arrivée","L'agent des services frontaliers délivre le permis d'études. Gardez l'original de vos documents dans votre bagage à main."]],
+ side:`<h3>Pourquoi le Canada</h3><ul><li>Études en français au Québec, au Nouveau-Brunswick, en Ontario et au Manitoba</li><li>Travail hors campus autorisé à temps partiel</li><li>Permis de travail possible après les études, selon le programme</li></ul><h3>Frais annuels pour étrangers</h3><p class="money">15 000 à 45 000 $ CA</p><p class="note">Selon l'université et le programme. Au Québec, l'exemption des droits majorés peut réduire fortement la facture des francophones éligibles.</p>`}
+};
+function tab(id){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.id===id));
+  const d=P[id];$("p").setAttribute("aria-labelledby",id);
+  $("p").innerHTML=`<div class="panel"><ol class="flow">${d.flow.map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol><aside class="side">${d.side}</aside></div>`;
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>tab(t.id)));
+tab("t-eu");
+
+// checklist
+const CK=[
+ ["Identité",["Passeport valide au moins 6 mois après la fin prévue du séjour","Acte de naissance","Photos d'identité aux normes"]],
+ ["Scolarité",["Relevés de notes des 3 dernières années","Diplômes (bac, licence…) et attestations","Traductions certifiées si les documents ne sont pas en français ou en anglais"]],
+ ["Tests",["Test de langue (IELTS, TOEFL, Duolingo, TCF, DELF)","SAT, ACT, GRE ou GMAT si demandé"]],
+ ["Candidature",["CV (format Europass pour l'Europe)","Lettre de motivation adaptée à chaque programme","2 ou 3 lettres de recommandation","Essais demandés par la bourse","Portfolio ou projet de recherche si demandé"]],
+ ["Visa",["Lettre d'admission","Attestation de bourse ou preuve de fonds","Assurance santé","Justificatif de logement","Frais de visa payés sur le site officiel"]]
+];
+const KEY="capbourses-ck";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+$("ck").innerHTML=CK.map(([g,items],gi)=>`<fieldset><legend>${g}</legend>${items.map((t,i)=>`<label><input type="checkbox" id="ck-${gi}-${i}"${saved["ck-"+gi+"-"+i]?" checked":""}><span>${t}</span></label>`).join("")}</fieldset>`).join("");
+const boxes=[...document.querySelectorAll("#ck input")];
+function prog(){const n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);$("bar").style.width=p+"%";$("pct").textContent=p+" %";}
+boxes.forEach(b=>b.addEventListener("change",()=>{saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}prog();}));
+$("rs").addEventListener("click",()=>{boxes.forEach(b=>b.checked=false);saved={};try{localStorage.removeItem(KEY)}catch(e){}prog();});
+prog();
+
+// budget
+const D=[
+ ["France (université publique, master)","€",3941,800,1500,"Frais différenciés pour les non-Européens : beaucoup d'universités en exonèrent. Preuve de ressources : 615 € par mois."],
+ ["Allemagne (université publique)","€",350,992,1500,"Presque pas de frais (contribution semestrielle), sauf au Bade-Wurtemberg. Compte bloqué : 11 904 € par an."],
+ ["Belgique (francophone)","€",4175,900,1500,"Minerval majoré pour la plupart des non-Européens ; exonérations pour certains pays."],
+ ["Royaume-Uni","£",22000,1300,3500,"Les autres frais incluent le visa et la surtaxe santé (IHS), payée pour toute la durée du visa."],
+ ["États-Unis","$",30000,1500,2500,"Prix affiché d'une université publique pour un étranger ; le prix réel après aide est souvent bien plus bas."],
+ ["Canada (hors Québec)","$ CA",30000,1954,2500,"Preuve de fonds : 23 448 $ CA par an pour vivre en plus des frais de la première année."],
+ ["Québec (avec exemption)","$ CA",4000,1800,2500,"Avec l'exemption des droits majorés, les frais se rapprochent du tarif québécois. Le Québec fixe sa propre preuve de fonds."]
+];
+$("bd").innerHTML=D.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join("");
+const fmt=(n,c)=>Math.round(n).toLocaleString("fr-FR")+" "+c;
+function fill(){const d=D[$("bd").value];$("bt").value=d[2];$("bv").value=d[3];$("bo").value=d[4];calc();}
+function calc(){
+  const d=D[$("bd").value],c=d[1],num=i=>Math.max(0,+$(i).value||0);
+  const t=num("bt"),v=num("bv")*Math.max(1,num("bm")),o=num("bo"),b=num("bb"),tot=t+v+o,rest=Math.max(0,tot-b),mx=Math.max(tot,b,1);
+  $("rt").textContent=fmt(tot,c);$("rr").textContent=rest?fmt(rest,c):"Tout est couvert";
+  [[t,1],[v,2],[o,3],[b,4]].forEach(([x,k])=>{$("g"+k).style.width=(x/mx*100)+"%";$("v"+k).textContent=fmt(x,c)});
+  $("bn").textContent=d[5];
+}
+$("bd").addEventListener("change",fill);
+["bt","bv","bm","bo","bb"].forEach(i=>$(i).addEventListener("input",calc));
+$("bf").addEventListener("submit",e=>e.preventDefault());
+fill();
+
+// copier le plan
+$("cp").addEventListener("click",async()=>{const t=[...$("plan").children].map((l,i)=>(i+1)+". "+l.textContent).join("\n");try{await navigator.clipboard.writeText(t);$("cp").textContent="Plan copié"}catch(e){$("cp").textContent="Copie impossible : sélectionnez le texte"}});
+$("cl").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("lk").textContent);$("cl").textContent="Lien copié"}catch(e){$("cl").textContent="Copiez le lien ci-dessous"}});
+// FAQ
+const FQ=[
+ ["Peut-on obtenir une bourse complète dès la licence ?","Oui, mais c'est très sélectif. Aux États-Unis, quelques universités couvrent tout le besoin financier des étudiants étrangers. Au Canada, Lester B. Pearson et UBC International Scholars financent la licence. En Europe, les bourses complètes visent surtout le master et le doctorat ; en licence, on mise plutôt sur des frais publics bas et des réductions."],
+ ["Faut-il être admis avant de demander une bourse ?","Cela dépend. Chevening, Eiffel ou les bourses d'universités exigent une admission (ou la demandent en parallèle). Erasmus Mundus et la plupart des bourses universitaires américaines évaluent l'admission et la bourse en même temps. Lisez le règlement de chaque bourse."],
+ ["Ma moyenne n'est pas excellente, ai-je une chance ?","Oui. Le projet, l'expérience, l'engagement associatif et la qualité des lettres pèsent lourd, surtout pour Chevening, Humphrey ou Mastercard. Visez aussi des bourses partielles et des universités moins demandées, où la concurrence est plus faible."],
+ ["Combien de bourses faut-il demander ?","Entre 5 et 10 est raisonnable. Chaque dossier doit être adapté : une lettre de motivation copiée-collée se repère immédiatement."],
+ ["Qui doit écrire mes lettres de recommandation ?","Des enseignants ou responsables qui vous connaissent bien et peuvent donner des exemples précis. Demandez-les au moins un mois avant la date limite et donnez-leur votre CV et la description de la bourse."],
+ ["Peut-on travailler pendant les études ?","Généralement oui, à temps partiel : environ 20 heures par semaine en période de cours dans la plupart des pays (sur le campus seulement en début de séjour aux États-Unis). Le travail ne suffit pas à financer les études : votre preuve de fonds doit couvrir l'année."],
+ ["Existe-t-il des bourses de l'État ivoirien pour étudier à l'étranger ?","Oui, selon les sites officiels. Le ministère chargé de l'Enseignement technique (DOBM, dobmfp.com) attribue des bourses d'études à l'étranger : en 2026-2027, 125 places, candidatures du 20 mai au 17 juillet. Le ministère de l'Enseignement supérieur (DOB) accorde un secours financier aux Ivoiriens qui étudient déjà à l'étranger (septembre). Le ministère des Affaires étrangères publie les bourses offertes par les pays partenaires sur bourses.diplomatie.gouv.ci. Choisissez « Pour les Ivoiriens » dans le catalogue."],
+ ["Faut-il passer par une agence payante ?","Ce n'est pas nécessaire. Campus France, EducationUSA et les sites des universités et ambassades offrent l'information gratuitement. Si vous utilisez une agence, ne lui confiez jamais vos codes de connexion et vérifiez qu'elle est reconnue."]
+];
+$("fq").innerHTML=FQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q,#lvl,#cov,#srt,#bd,#bt,#bv,#bm,#bo,#bb').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
