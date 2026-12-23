@@ -143,6 +143,12 @@ footer{background:var(--deep);color:#dce3ff;font-size:15px}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 footer b{color:#fff;font-family:Outfit;font-size:18px;display:block;margin-bottom:6px}
 footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
+.kit{background:var(--sky)}
+.kit .box{display:grid;gap:28px;grid-template-columns:1fr;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px}
+@media(min-width:860px){.kit .box{grid-template-columns:1.3fr 1fr;padding:40px}}
+.kit ul{margin:12px 0 0;padding-left:22px}.kit li{margin:4px 0}
+.kit .price{font:800 44px/1 Outfit,sans-serif;color:var(--blue)}.kit .price small{display:block;font:600 15px "Source Sans 3",sans-serif;color:var(--mute);margin-top:8px}
+.kit .note{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
 </head>
 <body>
@@ -150,7 +156,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
 <nav aria-label="Navigation principale"><div class="in">
   <b>Cap Bourses</b>
   <div class="scroll">
-    <a href="#etapes">Étapes</a><a href="#bourses">Bourses</a><a href="#calendrier">Calendrier</a><a href="#pays">Démarches par pays</a><a href="#budget">Budget</a><a href="#conseils">Conseils</a><a href="#dossier">Mon dossier</a><a href="#faq">FAQ</a><a href="#partager">Partager</a>
+    <a href="#etapes">Étapes</a><a href="#bourses">Bourses</a><a href="#kit">Kit</a><a href="#calendrier">Calendrier</a><a href="#pays">Démarches par pays</a><a href="#budget">Budget</a><a href="#conseils">Conseils</a><a href="#dossier">Mon dossier</a><a href="#faq">FAQ</a><a href="#partager">Partager</a>
   </div>
 </div></nav>
 
@@ -315,6 +321,28 @@ footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
   <button class="reset" id="rs">Tout décocher</button>
 </div></section>
 
+<section class="band kit" id="kit"><div class="in">
+  <h2>Aller plus loin : le Kit Dossier Béton</h2>
+  <div class="box">
+    <div>
+      <p class="lead">Un guide PDF d'environ 15 pages pour préparer pas à pas votre départ en France ou au Canada, ou votre demande de bourse.</p>
+      <ul>
+        <li>Choisir sa destination</li>
+        <li>La procédure Campus France pas à pas, budget et visa France</li>
+        <li>Le permis d'études pour le Canada</li>
+        <li>Les bourses à connaître</li>
+        <li>Lettre de motivation et CV académique</li>
+        <li>Check-list des documents et calendrier personnel</li>
+        <li>Éviter les arnaques</li>
+      </ul>
+    </div>
+    <div>
+      <div class="price">10 000 F<small>Prix de lancement jusqu'au 31 décembre 2026 · paiement Wave · PDF envoyé sur WhatsApp</small></div>
+      <p style="margin-top:22px"><a class="btn" href="https://wa.me/2250152155858?text=Bonjour%2C%20je%20viens%20du%20site%20Cap%20Bourses.%20Je%20voudrais%20le%20Kit%20Dossier%20B%C3%A9ton%20%28%C3%A9tudes%20et%20bourses%29.">Commander sur WhatsApp</a></p>
+      <p class="note">Kit indépendant, sans lien avec Campus France, les ambassades ni les gouvernements. Il donne la méthode et les outils, il ne garantit ni admission ni bourse. Le guide gratuit ci-dessus reste entièrement gratuit.</p>
+    </div>
+  </div>
+</div></section>
 <section class="band" id="faq"><div class="in">
   <h2>Questions fréquentes</h2>
   <div id="fq"></div>
@@ -325,13 +353,13 @@ footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
   <h2>Partagez le guide à ceux qui en ont besoin</h2>
   <p class="lead">Un élève, un étudiant, un parent ou un groupe de classe : un partage peut changer un parcours.</p>
   <div class="sh">
-    <a class="btn" href="https://wa.me/?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">WhatsApp</a>
-    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">Facebook</a>
-    <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">LinkedIn</a>
-    <a class="btn" href="https://x.com/intent/post?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//claude.ai/artifact/6R3R6ABYpUJX58kktsGorg">X</a>
+    <a class="btn" href="https://wa.me/?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//koreherve76-lab.github.io/cap-bourses.com/">WhatsApp</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//koreherve76-lab.github.io/cap-bourses.com/">Facebook</a>
+    <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//koreherve76-lab.github.io/cap-bourses.com/">LinkedIn</a>
+    <a class="btn" href="https://x.com/intent/post?text=Bourses%20pour%20%C3%A9tudier%20en%20Europe%2C%20aux%20%C3%89tats-Unis%20et%20au%20Canada%20%3A%20le%20guide%20gratuit%20Cap%20Bourses%20%F0%9F%91%89%20https%3A//koreherve76-lab.github.io/cap-bourses.com/">X</a>
     <button class="btn" id="cl">Copier le lien</button>
   </div>
-  <p class="note" id="lk">https://claude.ai/artifact/6R3R6ABYpUJX58kktsGorg</p>
+  <p class="note" id="lk">https://koreherve76-lab.github.io/cap-bourses.com/</p>
 </div></section>
 
 <footer class="band"><div class="in">
