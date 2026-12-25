@@ -25,7 +25,7 @@ const head=(t,d,u,ld)=>`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${css}</style></head><body>
 <header><a href="/">Cap Bourses</a></header><main>`;
 const foot=`<div class="warn"><strong>Attention aux arnaques.</strong> Aucune bourse officielle ne demande de payer des « frais de dossier » à un particulier. Passez toujours par le site officiel.</div></main>
-<footer>Cap Bourses, guide gratuit et indépendant. Informations vérifiées sur les sites officiels le 22 décembre 2026 ; seuls ces sites font foi. <a href="/">Retour au guide</a></footer></body></html>`;
+<footer>Cap Bourses, guide gratuit et indépendant. Informations vérifiées sur les sites officiels le 22 décembre 2026 ; seuls ces sites font foi. <a href="/">Retour au guide</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "de0fc11d0d654c2fa9e36d2552c17ac3"}'></script></body></html>`;
 const crumbs=(items)=>({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items.map(([n,u],k)=>({"@type":"ListItem","position":k+1,"name":n,"item":u}))});
 const urls=[];const seen={};
 for(const b of B){let sl=SL(b.n);if(seen[sl])sl+='-'+(++seen[sl]);seen[sl]=seen[sl]||1;b.slug=sl;}
