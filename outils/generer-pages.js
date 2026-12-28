@@ -16,7 +16,7 @@ h1{font:800 clamp(30px,5vw,44px)/1.1 Outfit,sans-serif;margin:14px 0}h2{font:800
 dl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0}@media(min-width:640px){dl{grid-template-columns:190px minmax(0,1fr);gap:12px 20px}}dt{font-weight:800}dd{margin:0 0 10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#ff5a3c;color:#fff;text-decoration:none;margin:6px 8px 6px 0}.btn.b{background:#1f3fd1}
 .warn{background:#fff4f1;border-left:5px solid #ff5a3c;padding:14px 18px;border-radius:10px;margin-top:28px;font-size:16px}
-ul.l{padding-left:20px}ul.l li{margin:6px 0}footer{background:#0d1433;color:#dce3ff;padding:24px 20px;text-align:center;font-size:15px}footer a{color:#fff}`;
+ol.steps{padding-left:22px}ol.steps li{margin:10px 0;line-height:1.5}ul.l{padding-left:20px}ul.l li{margin:6px 0}footer{background:#0d1433;color:#dce3ff;padding:24px 20px;text-align:center;font-size:15px}footer a{color:#fff}`;
 const head=(t,d,u,ld)=>`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${E(t)}</title><meta name="description" content="${E(d)}"><link rel="canonical" href="${u}"><meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#1f3fd1">
@@ -34,11 +34,13 @@ for(const b of B){
  const t=`${b.n} : conditions, montant et date limite | Cap Bourses`;
  const d=`${b.n} (${b.c}) : ${b.l.join(', ')}. ${b.m}. Qui peut candidater, quand déposer et lien vers le site officiel.`.slice(0,300);
  const same=B.filter(x=>x.r===b.r&&x!==b).slice(0,6);
- const html=head(t,d,u,[crumbs([["Accueil",U+"/"],[rt,`${U}/${rs}/`],[b.n,u]]),{"@context":"https://schema.org","@type":"WebPage","name":b.n,"url":u,"inLanguage":"fr","description":d,"dateModified":"2026-12-24"}])+
+ const html=head(t,d,u,[crumbs([["Accueil",U+"/"],[rt,`${U}/${rs}/`],[b.n,u]]),{"@context":"https://schema.org","@type":"WebPage","name":b.n,"url":u,"inLanguage":"fr","description":d,"dateModified":"2026-12-28"}])+
  `<nav class="bc"><a href="/">Accueil</a> › <a href="/${rs}/">${E(rt)}</a></nav>
 <h1>${E(b.n)}</h1><div class="tags"><span>${E(b.c)}</span>${b.l.map(x=>`<span>${E(x)}</span>`).join('')}<span>${COV[b.cov]||''}</span>${b.e?`<span>Clôture habituelle : ${MN[b.e]}</span>`:''}</div>
 <p>${E(b.x)}</p>
 <h2>L'essentiel</h2><dl><dt>Ce que couvre la bourse</dt><dd>${E(b.m)}</dd><dt>Qui peut candidater</dt><dd>${E(b.w)}</dd><dt>Quand déposer</dt><dd>${E(b.d)}</dd><dt>Niveaux</dt><dd>${E(b.l.join(', '))}</dd><dt>Destination</dt><dd>${E(b.c)}</dd></dl>
+<h2>Comment ça se passe</h2><ol class="steps"><li><strong>Vérifiez que vous êtes éligible.</strong> Comparez la rubrique « Qui peut candidater » avec votre nationalité, votre niveau et votre âge.</li><li><strong>Attendez l'ouverture de la session.</strong> Les dates changent chaque année : seul le site officiel les confirme.</li><li><strong>Créez votre compte candidat sur le site officiel</strong> (il n'y a aucune inscription sur Cap Bourses) et remplissez le formulaire.</li><li><strong>Joignez les pièces demandées</strong> : diplômes, relevés de notes, passeport, lettre de motivation, recommandations, admission ou préinscription si elle est exigée. Aidez-vous de la liste <a href="/#dossier">Mon dossier</a>.</li><li><strong>Déposez avant la date limite</strong>, puis suivez votre demande dans votre espace candidat. Si vous êtes retenu, préparez le visa.</li></ol>
+<p class="warn">⚠️ Cap Bourses ne reçoit aucun dossier et ne demande jamais d'argent. Ne payez jamais un intermédiaire pour obtenir une bourse.</p>
 <h2>Candidater</h2><p>Lisez le règlement complet et vérifiez les dates de l'année en cours sur le site officiel avant de déposer votre dossier.</p>
 <a class="btn" href="${E(b.u)}" rel="noopener">Site officiel de la bourse</a><a class="btn b" href="/#bourses">Voir toutes les bourses</a>
 <h2>Autres bourses : ${E(rt.replace('Bourses pour ','').replace('Bourses ',''))}</h2><ul class="l">${same.map(x=>`<li><a href="/bourses/${x.slug}/">${E(x.n)}</a></li>`).join('')}</ul>
