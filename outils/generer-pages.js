@@ -77,15 +77,17 @@ const rows=[
  ["6 janvier 2027","Bourse d'excellence Eiffel (France)","Dépôt par l'établissement français : contactez son service international",by("Bourse d'excellence Eiffel")],
  ["Octobre à janvier","Erasmus Mundus (masters conjoints)","Chaque master a sa propre date",by("Erasmus Mundus")],
  ["Décembre ou janvier","Clarendon Fund (Oxford)","Candidater au cours d'Oxford avant sa date limite",by("Clarendon Fund")],
- ["1er février 2027 (14 h, heure de Paris)","Stipendium Hungaricum (Hongrie)","Date limite repoussée (annonce officielle du 22/12/2026)",by("Stipendium Hungaricum")],
+ ["1er février 2027 (14 h, heure de Paris)","Stipendium Hungaricum (Hongrie)","Date limite repoussée (annonce officielle du 22/12/2026). Réservé aux pays partenaires : la Côte d'Ivoire n'en fait pas partie en 2027-2028",by("Stipendium Hungaricum")],
  ["22 février 2027","Bourse de coopération : Maurice (pour les Ivoiriens)","Portail du ministère des Affaires étrangères",by("Bourses de coopération")],
  ["26 février 2027","Joint Japan/World Bank (JJ/WBGSP)","Fenêtre 1",by("Joint Japan")]];
+const END={"31 décembre 2026": "2026-12-31", "6 janvier 2027": "2027-01-06", "1er février 2027 (14 h, heure de Paris)": "2027-02-01", "22 février 2027": "2027-02-22", "26 février 2027": "2027-02-26"};
 const t="Bourses d'études : dates limites de janvier et février 2027 | Cap Bourses";
 const d="Les prochaines dates limites des bourses d'études : Eiffel (6 janvier 2027), Stipendium Hungaricum (1er février 2027), bourses de coopération pour les Ivoiriens (31 décembre 2026), Erasmus Mundus, JJ/WBGSP…";
-const html=head(t,d,u,[crumbs([["Accueil",U+"/"],["Dates limites",u]])])+`<nav class="bc"><a href="/">Accueil</a></nav><h1>Les prochaines dates limites</h1><p>Mis à jour le 24 décembre 2026, d'après les sites officiels. Préparez votre dossier au moins un mois avant.</p>
-<dl>${rows.map(r=>`<dt>${E(r[0])}</dt><dd><a href="/bourses/${r[3].slug}/">${E(r[1])}</a><br>${E(r[2])}</dd>`).join('')}</dl>
+const html=head(t,d,u,[crumbs([["Accueil",U+"/"],["Dates limites",u]])])+`<nav class="bc"><a href="/">Accueil</a></nav><h1>Les prochaines dates limites</h1><p>Mis à jour le 31 décembre 2026, d'après les sites officiels. Préparez votre dossier au moins un mois avant.</p>
+<dl id="dl">${rows.map(r=>`<dt data-fin="${END[r[0]]||""}">${E(r[0])}</dt><dd data-fin="${END[r[0]]||""}"><a href="/bourses/${r[3].slug}/">${E(r[1])}</a><br>${E(r[2])}</dd>`).join('')}</dl>
+<script>{const j=new Date().toISOString().slice(0,10);document.querySelectorAll("#dl [data-fin]").forEach(e=>{if(e.dataset.fin&&e.dataset.fin<j)e.remove()})}</script>
 <p><a class="btn b" href="/#calendrier">Voir le calendrier complet</a></p>`+foot;
 fs.mkdirSync(root+'/dates-limites',{recursive:true});fs.writeFileSync(root+'/dates-limites/index.html',html);
-let sm=fs.readFileSync(root+'/sitemap.xml','utf8');sm=sm.replace('</urlset>',`  <url><loc>${u}</loc><lastmod>2026-12-24</lastmod></url>\n</urlset>`);fs.writeFileSync(root+'/sitemap.xml',sm);
+let sm=fs.readFileSync(root+'/sitemap.xml','utf8');sm=sm.replace('</urlset>',`  <url><loc>${u}</loc><lastmod>2026-12-31</lastmod></url>\n</urlset>`);fs.writeFileSync(root+'/sitemap.xml',sm);
 let s2=fs.readFileSync(p,'utf8');if(!s2.includes('/dates-limites/')){s2=s2.replace('<div><b>Par destination</b><ul>','<div><b>Par destination</b><ul><li><a href="/dates-limites/">Prochaines dates limites</a></li>');fs.writeFileSync(p,s2);}
 }
